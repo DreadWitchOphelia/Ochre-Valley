@@ -545,15 +545,14 @@
     H.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/male/wizard]
     if(H.mind)
     	backpack_contents = list(
-        /obj/item/rogueweapon/spellbook = 1,
-        /obj/item/chalk = 1,
-        /obj/item/reagent_containers/glass/bottle/rogue/manapot = 1
-        )
-   	 backpack_contents |= list(
+    		/obj/item/rogueweapon/spellbook = 1,
+        	/obj/item/chalk = 1,
+        	/obj/item/reagent_containers/glass/bottle/rogue/manapot = 1
+        	)
+   	backpack_contents |= list(
         /obj/item/flashlight/flare/torch = 1,
         /obj/item/rogueweapon/scabbard/sheath = 1,
         )
-
 
     if(H.mind)
         H.mind.AddSpell(new /datum/action/cooldown/spell/mending)
