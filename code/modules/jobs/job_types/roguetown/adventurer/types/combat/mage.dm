@@ -517,6 +517,7 @@
         STATKEY_SPD = 1,
     )
     subclass_mage_aspects = list("mastery" = FALSE, "major" = 0, "minor" = 0, "utilities" = 5)
+    subclass_choices = list()
     subclass_skills = list(
         /datum/skill/combat/arcyne = SKILL_LEVEL_JOURNEYMAN,
         /datum/skill/combat/wrestling = SKILL_LEVEL_APPRENTICE,
@@ -543,5 +544,6 @@
 	backpack_contents = list(/obj/item/flashlight/flare/torch = 1, /obj/item/chalk = 1, /obj/item/rogueweapon/spellbook = 1, /obj/item/rogueweapon/huntingknife = 1)
 
 	if(H.mind)
+		H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/splitting_arrow)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/mending)
 

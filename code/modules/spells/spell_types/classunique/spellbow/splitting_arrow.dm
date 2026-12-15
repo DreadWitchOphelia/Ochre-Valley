@@ -9,7 +9,7 @@
 	glow_intensity = GLOW_INTENSITY_MEDIUM
 	attunement_school = ASPECT_NAME_TELOMANCY
 
-	projectile_type = /obj/projectile/magic/greater_arcyne_bolt/flurry
+	projectile_type = /obj/projectile/magic/splitting_arrow
 	cast_range = SPELL_RANGE_PROJECTILE
 	point_cost = 3
 
@@ -34,88 +34,33 @@
 
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN
 
-	modes = list(
-		list("name" = "Seeker", "tag" = "SEEK", "fire" = "homing", "proj" = /obj/projectile/magic/seeker_orb/greater, "per_fire" = 5, "cost" = SPELLCOST_MINOR_PROJECTILE, "cooldown" = 5.5 SECONDS, "charge" = CHARGETIME_POKE, "slowdown" = CHARGING_SLOWDOWN_SMALL, "color" = "#00ccff", "sound" = 'sound/magic/vlightning.ogg', "invocation" = "Sequere, Telum!", "icon" = "seeker"),
-	)
-
-/datum/action/cooldown/spell/projectile/arcyne_volley/get_impact_turfs(atom/center)
-	. = list()
-	var/turf/start = get_turf(owner)
-	var/turf/epicenter = get_turf(center)
-	if(!start || !epicenter || start == epicenter)
-		return
-	switch(modes[current_mode]["fire"])
-		if("homing")
-			return
-		if("single")
-			epicenter = get_turf_in_angle(Get_Angle(start, epicenter), start, cast_range) || epicenter
-	. = getline(start, epicenter)
-	. -= start
-
-/datum/action/cooldown/spell/projectile/arcyne_volley/fire_projectile(atom/target)
-	switch(modes[current_mode]["fire"])
-		if("homing")
-			return fire_seeker_volley(target)
-	return ..()
-
-/datum/action/cooldown/spell/projectile/arcyne_volley/proc/fire_seeker_volley(atom/target)
-	var/list/volley = list()
-	for(var/i in 1 to projectiles_per_fire)
-		var/obj/projectile/to_fire = new projectile_type(owner.loc)
-		ready_projectile(to_fire, target, owner, i)
-		if(istype(to_fire, /obj/projectile/magic/seeker_orb/greater))
-			var/obj/projectile/magic/seeker_orb/greater/orb = to_fire
-			orb.volley = volley
-			volley += orb
-		to_fire.fire()
-	return TRUE
-
-/datum/action/cooldown/spell/projectile/arcyne_volley/ready_projectile(obj/projectile/to_fire, atom/target, mob/user, iteration)
-	. = ..()
-	if(istype(to_fire, /obj/projectile/magic/seeker_orb))
-		var/obj/projectile/magic/seeker_orb/orb = to_fire
-		var/mob/living/mark = isliving(target) ? target : pick_seeker_target(user)
-		if(mark)
-			orb.set_homing_target(mark)
-			orb.original = mark
-		orb.Angle += ((iteration - (projectiles_per_fire + 1) / 2) * 60)
-		if(iteration != (projectiles_per_fire + 1) / 2)
-			orb.woundclass = null
-
-/datum/action/cooldown/spell/projectile/arcyne_volley/proc/pick_seeker_target(mob/user)
-	var/list/mob/living/pool = list()
-	for(var/mob/living/M in view(cast_range, user))
-		if(M.stat == DEAD)
-			continue
-		pool += M
-	return length(pool) ? pick(pool) : null
-
-/datum/action/cooldown/spell/projectile/arcyne_volley/get_spell_statistics(mob/living/user)
-	var/list/stats = ..()
-	for(var/i in stats.Copy())
-		if(findtext(i, "Damage:") || findtext(i, "Arc Mode"))
-			stats -= i
-	stats += span_info("Seeker (3x20 homing, marks)")
-	return stats
-
-/obj/projectile/magic/seeker_orb/greater
-	damage = SPELL_DMG(15)
-	flag = "piercing"
+/obj/projectile/magic/splitting_arrow
+	name = "splitting arrow"
+	icon = 'icons/obj/magic_projectiles.dmi'
+	icon_state = "seeker_orb"
+	damage = SPELL_DMG(20)
+	damage_type = BRUTE
+	nodamage = FALSE
 	woundclass = BCLASS_PIERCE
-	speed = 5
+	flag = "piercing"
+	range = 16
+	speed = MAGE_PROJ_MEDIUM
+	guard_deflectable = TRUE
+	expose_caster_on_deflect = TRUE
+	intdamfactor = SPELL_INTDAM(1)
+	spell_damage_scaled = TRUE
 	hitsound = 'sound/combat/hits/bladed/genthrust (1).ogg'
-	impact_sounds = list('sound/combat/hits/bladed/genthrust (1).ogg', 'sound/combat/hits/bladed/genthrust (2).ogg')
-	var/list/volley
+	homing_turn_speed = 35
+	homing_inaccuracy_max = 12
+	var/list/impact_sounds = list('sound/combat/hits/bladed/genthrust (1).ogg', 'sound/combat/hits/bladed/genthrust (2).ogg')
 
-/obj/projectile/magic/seeker_orb/greater/on_guard_deflect(mob/living/defender, silent = FALSE)
-	var/mob/living/caster = firer
-	var/list/flight = volley
-	. = ..()
-	if(!isliving(caster) || QDELETED(caster) || !flight)
-		return
-	for(var/obj/projectile/magic/seeker_orb/greater/orb in flight)
-		if(QDELETED(orb))
-			continue
-		orb.firer = defender
-		orb.original = caster
-		orb.set_homing_target(caster)
+/obj/projectile/magic/splitting_arrow/process_homing()
+	if(QDELETED(homing_target))
+		homing = FALSE
+		return FALSE
+	var/desired_angle = Get_Angle(src, homing_target)
+	var/diff = closer_angle_difference(Angle, desired_angle)
+	if(!isnum(diff))
+		return FALSE
+	setAngle(Angle + CLAMP(diff, -homing_turn_speed, homing_turn_speed))
+	return TRUE
