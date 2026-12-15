@@ -504,3 +504,60 @@
 			"spells" = list(/datum/action/cooldown/spell/magicians_brick, /datum/action/cooldown/spell/projectile/waterbolt),
 		),
 	)
+
+/datum/advclass/mage/spellbow
+    name = "Arcyne Archer"
+    tutorial = "You are an Arcyne Archer, a marksman with a mind for magicks as keen as your aim."
+    outfit = /datum/outfit/job/roguetown/adventurer/spellarcher
+    traits_applied = list(TRAIT_ARCYNE)
+    subclass_stats = list(
+        STATKEY_INT = 2,
+        STATKEY_PER = 2,
+        STATKEY_WIL = 1,
+        STATKEY_SPD = 1,
+    )
+    subclass_mage_aspects = list("mastery" = FALSE, "major" = 0, "minor" = 0, "utilities" = 5)
+    subclass_skills = list(
+        /datum/skill/combat/arcyne = SKILL_LEVEL_JOURNEYMAN,
+        /datum/skill/combat/wrestling = SKILL_LEVEL_APPRENTICE,
+        /datum/skill/combat/unarmed = SKILL_LEVEL_APPRENTICE,
+        /datum/skill/misc/climbing = SKILL_LEVEL_APPRENTICE,
+        /datum/skill/misc/athletics = SKILL_LEVEL_APPRENTICE,
+        /datum/skill/misc/swimming = SKILL_LEVEL_NOVICE,
+        /datum/skill/misc/reading = SKILL_LEVEL_JOURNEYMAN,
+        /datum/skill/magic/arcane = SKILL_LEVEL_APPRENTICE,
+    )
+
+
+/datum/outfit/job/roguetown/adventurer/spellarcher/pre_equip(mob/living/carbon/human/H)
+    ..()
+    to_chat(H, span_warning("You are an Arcyne Archer, a marksman with a mind for magicks as keen as your aim."))
+    head = /obj/item/clothing/head/roguetown/roguehood/mage
+    shoes = /obj/item/clothing/shoes/roguetown/boots
+    pants = /obj/item/clothing/under/roguetown/trou/leather
+    shirt = /obj/item/clothing/suit/roguetown/armor/gambeson
+    armor = /obj/item/clothing/suit/roguetown/shirt/robe/mage
+    belt = /obj/item/storage/belt/rogue/leather
+    beltr = /obj/item/storage/magebag
+    neck = /obj/item/storage/belt/rogue/pouch/coins/poor
+    beltl = /obj/item/rogueweapon/huntingknife
+    backl = /obj/item/storage/backpack/rogue/satchel
+    H.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/male/wizard]
+    if(H.mind)
+    backpack_contents = list(
+        /obj/item/rogueweapon/spellbook = 1,
+        /obj/item/chalk = 1,
+        /obj/item/reagent_containers/glass/bottle/rogue/manapot = 1
+        )
+    backpack_contents |= list(
+        /obj/item/flashlight/flare/torch = 1,
+        /obj/item/rogueweapon/scabbard/sheath = 1,
+        )
+
+
+    if(H.mind)
+        H.mind.AddSpell(new /datum/action/cooldown/spell/splitting_arrow)
+        H.mind.AddSpell(new /datum/action/cooldown/spell/mending)
+
+
+    H.cmode_music = 'sound/music/cmode/adventurer/combat_outlander3.ogg'
