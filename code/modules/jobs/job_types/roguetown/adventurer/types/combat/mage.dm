@@ -556,8 +556,7 @@
 
 
     if(H.mind)
-        H.mind.AddSpell(new /datum/action/cooldown/spell/splitting_arrow)
+        H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/splitting_arrow)
         H.mind.AddSpell(new /datum/action/cooldown/spell/mending)
-
 
     H.cmode_music = 'sound/music/cmode/adventurer/combat_outlander3.ogg'

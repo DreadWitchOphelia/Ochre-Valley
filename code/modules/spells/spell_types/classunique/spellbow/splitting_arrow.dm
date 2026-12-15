@@ -1,4 +1,4 @@
-/datum/action/cooldown/spell/projectile/arcyne_volley
+/datum/action/cooldown/spell/projectile/splitting_arrow
 	button_icon = 'icons/mob/actions/mage_telomancy.dmi'
 	name = "Splitting Arrow"
 	desc = "Advanced Offensive Magyck, refined over millennium and turned into a true Telomancer's ultimate thesis! Toggle firing mode (Shift+G) while the spell is active: \
