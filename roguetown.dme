@@ -250,7 +250,6 @@
 #include "code\__DEFINES\mobs\simplemob_attack_speed.dm"
 #include "code\__DEFINES\mobs\simplemob_health.dm"
 #include "code\__DEFINES\mobs\simplemob_movement_speed.dm"
-#include "code\modules\spells\spell_types\classunique\spellbow\splitting_arrow.dm"
 
 //Ochre Modular Defines
 #include "modular_causticcove\code\__DEFINES\appearance_changer.dm"
@@ -4270,6 +4269,7 @@
 #include "modular_ochrevalley\code\modules\mob\living\carbon\human\emotes_noises.dm"
 #include "modular_ochrevalley\code\modules\mob\living\carbon\human\hand_games.dm"
 #include "modular_ochrevalley\code\modules\mob\living\carbon\human\human_defines.dm"
+#include "modular_ochrevalley\code\modules\spells\spell_types\wizard\class_unique\spellbow\arrow_rain.dm"
 #include "modular_ochrevalley\code\modules\mob\living\carbon\human\update_icons.dm"
 #include "modular_ochrevalley\code\modules\mob\living\carbon\human\npc\doppel_surgery.dm"
 #include "modular_ochrevalley\code\modules\mob\living\carbon\human\npc\drider_drow.dm"
@@ -4285,6 +4285,7 @@
 #include "modular_ochrevalley\code\modules\mob\living\simple_animal\rogue\dendor_touched.dm"
 #include "modular_ochrevalley\code\modules\ochrebot\relays.dm"
 #include "modular_ochrevalley\code\modules\reagents\hemovore_snacks.dm"
+#include "modular_ochrevalley\code\modules\spells\spell_types\wizard\class_unique\spellbow\conjure_greatbow.dm"
 #include "modular_ochrevalley\code\modules\remote_sanctuaries\keymaster.dm"
 #include "modular_ochrevalley\code\modules\remote_sanctuaries\remote_sanctuaries.dm"
 #include "modular_ochrevalley\code\modules\remote_sanctuaries\sanctuary_data.dm"
@@ -4300,6 +4301,8 @@
 #include "modular_ochrevalley\code\modules\roguetown\roguecrafting\leather\leather_armor_recipes.dm"
 #include "modular_ochrevalley\code\modules\roguetown\roguejobs\alchemist\container.dm"
 #include "modular_ochrevalley\code\modules\roguetown\roguejobs\alchemist\herb_flora.dm"
+#include "modular_ochrevalley\code\modules\spells\spell_types\wizard\class_unique\spellbow\greatbow.dm"
+#include "modular_ochrevalley\code\modules\spells\spell_types\wizard\class_unique\spellbow\splitting_arrow.dm"
 #include "modular_ochrevalley\code\modules\roguetown\roguejobs\alchemist\herb_seeds.dm"
 #include "modular_ochrevalley\code\modules\roguetown\roguejobs\blacksmith\anvil_recipes\armor.dm"
 #include "modular_ochrevalley\code\modules\roguetown\roguejobs\engineer\anvil_recipes\mechanical.dm"

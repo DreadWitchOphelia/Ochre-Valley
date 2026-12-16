@@ -60,6 +60,11 @@
 	/// Max mob targets before stopping
 	var/max_hits = 3
 
+/* /obj/projectile/magic/arcyne_lance/greatbow // OV add
+	damage = SPELL_DMG(90)
+	max_hits = 5
+	color = "#00a2ff"
+*/
 /obj/projectile/magic/arcyne_lance/arc
 	name = "arced arcyne lance"
 	damage = SPELL_DMG(50)
